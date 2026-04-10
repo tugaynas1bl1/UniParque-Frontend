@@ -6,7 +6,9 @@ import { Link, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import Loader from '../components/Loader'
 import ChangePassword from '../components/ChangePassword'
-import DeleteModal from '../components/DeleteModal' // ← import etdik
+import DeleteModal from '../components/DeleteModal'
+import defUserImg from '../assets/user.png'
+
 
 const Profile = () => {
   const { t } = useTranslation()
@@ -22,7 +24,7 @@ const Profile = () => {
   const [isBtnDisabled, setIsBtnDisabled] = useState(true)
   const [loading, setLoading] = useState(false)
   const [changePasswordVisible, setChangePasswordVisible] = useState(false)
-  const [deleteModalVisible, setDeleteModalVisible] = useState(false) // ← delete modal state
+  const [deleteModalVisible, setDeleteModalVisible] = useState(false)
 
   useEffect(() => {
     if (!accessToken) navigate('/')
@@ -120,7 +122,7 @@ const Profile = () => {
   }
 
   const handleDeleteAccount = async () => {
-    setDeleteModalVisible(true) // ← modal açırıq
+    setDeleteModalVisible(true)
   }
 
   const confirmDeleteAccount = async () => {
@@ -170,7 +172,7 @@ const Profile = () => {
         <div className="flex flex-col items-center gap-4 mb-6 sm:mb-8">
           {profilePhoto === "" ? (
             <div className='w-24 h-24 sm:w-28 sm:h-28 border-4 border-[#FC563C] rounded-full flex justify-center items-center relative'>
-              <div className="text-[#FC563C] font-bold text-3xl">👤</div>
+              <img src={defUserImg} alt="" />
             </div>
           ) : (
             <img src={profilePhoto} className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-4 border-[#FC563C]" alt="profile"/>
