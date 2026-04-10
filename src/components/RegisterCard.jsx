@@ -9,7 +9,7 @@ const RegisterCard = ({ onGoLogin }) => {
   const { setAccessToken, setRefreshToken } = useTokens()
 
   const [doesUserExist, setDoesUserExist] = useState(false)
-  const [loading, setLoading] = useState(false) // 🔥 NEW
+  const [loading, setLoading] = useState(false)
 
   const [info, setInfo] = useState({
     firstName: '', lastName: '', email: '', password: '', confirmedPassword: ''
@@ -17,20 +17,6 @@ const RegisterCard = ({ onGoLogin }) => {
 
   const [errors, setErrors] = useState({})
   const [strength, setStrength] = useState('')
-
-  const ifUserExists = async () => {
-    try {
-      const { data } = await api.get(`auth/user-exists/${info.email}`)
-      setDoesUserExist(data.data)
-
-      if (data.data) {
-        toast.error("User with this email already exists!")
-      }
-
-    } catch (error) {
-      console.error(error)
-    }
-  }
 
   const handleInput = (key, value) => {
     setInfo(prev => ({ ...prev, [key]: value }))
@@ -60,19 +46,12 @@ const RegisterCard = ({ onGoLogin }) => {
     if (!info.lastName.trim()) newErrors.lastName = "Required"
     if (!info.email.trim()) newErrors.email = "Required"
 
-    
-
-    if (!info.password)
-      newErrors.password = "Required"
+    if (!info.password) newErrors.password = "Required"
     else {
-      if (info.password.length < 8)
-        newErrors.password = "Min 8 chars"
-      else if (!/[A-Z]/.test(info.password))
-        newErrors.password = "Need uppercase"
-      else if (!/[a-z]/.test(info.password))
-        newErrors.password = "Need lowercase"
-      else if (!/[0-9]/.test(info.password))
-        newErrors.password = "Need digit"
+      if (info.password.length < 8) newErrors.password = "Min 8 chars"
+      else if (!/[A-Z]/.test(info.password)) newErrors.password = "Need uppercase"
+      else if (!/[a-z]/.test(info.password)) newErrors.password = "Need lowercase"
+      else if (!/[0-9]/.test(info.password)) newErrors.password = "Need digit"
     }
 
     if (info.confirmedPassword !== info.password)
@@ -84,12 +63,6 @@ const RegisterCard = ({ onGoLogin }) => {
 
   const handleRegister = async () => {
     if (!validate()) return
-    
-    ifUserExists()
-
-    if (info.email.trim() && doesUserExist){
-      return;
-    }
 
     try {
       setLoading(true)
@@ -104,26 +77,10 @@ const RegisterCard = ({ onGoLogin }) => {
 
       if (data.success) {
         toast.success("Registered successfully!")
-
-        setAccessToken(data.accessToken)
-        setRefreshToken(data.refreshToken)
-
-        setInfo({
-          firstName: '',
-          lastName: '',
-          email: '',
-          password: '',
-          confirmedPassword: ''
-        })
-
-        setStrength('')
-        setErrors({})
-
         onGoLogin()
       }
 
-    } catch (error) {
-      console.error(error)
+    } catch {
       toast.error("Registration failed!")
     } finally {
       setLoading(false)
@@ -131,14 +88,14 @@ const RegisterCard = ({ onGoLogin }) => {
   }
 
   return (
-    <div className="w-[440px] p-8 rounded-2xl">
+    <div className="animate-[comeFromTop_1s] lg:animate-[comeFromRight_1s] w-full max-w-md sm:max-w-lg md:max-w-xl p-4 sm:p-6 md:p-8 rounded-2xl">
 
-      <h1 className="text-black text-3xl font-bold text-center mb-6">
+      <h1 className="text-black text-2xl sm:text-3xl font-bold text-center mb-6">
         Create Account
       </h1>
 
-      <div className="grid grid-cols-2 gap-2">
-
+      {/* NAME GRID */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         <div>
           <input
             value={info.firstName}
@@ -160,7 +117,6 @@ const RegisterCard = ({ onGoLogin }) => {
           />
           {errors.lastName && <p className="text-red-500 text-sm">{errors.lastName}</p>}
         </div>
-
       </div>
 
       <div className="flex flex-col gap-2 mt-4">
@@ -193,8 +149,6 @@ const RegisterCard = ({ onGoLogin }) => {
           </p>
         )}
 
-        {errors.password && <p className="text-red-500 text-sm">{errors.password}</p>}
-
         <input
           type="password"
           value={info.confirmedPassword}
@@ -203,10 +157,6 @@ const RegisterCard = ({ onGoLogin }) => {
           className={`px-4 py-3 rounded-xl border 
           ${errors.confirmedPassword ? 'border-red-500' : 'border-black/10'}`}
         />
-
-        {errors.confirmedPassword && (
-          <p className="text-red-500 text-sm">{errors.confirmedPassword}</p>
-        )}
 
         <button
           onClick={handleRegister}

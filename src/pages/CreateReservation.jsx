@@ -35,7 +35,6 @@ const CreateReservation = () => {
   return (
     <div className='min-h-screen bg-[#0B0F14] text-white px-6 py-32'>
       
-      {/* Header */}
       <div className='text-center mb-12'>
         <h1 className='text-4xl md:text-5xl font-bold'>
           {t('createReservation.title').split(' ')[0]}{' '}
@@ -47,7 +46,6 @@ const CreateReservation = () => {
           {t('createReservation.description')}
         </p>
 
-        {/* Search bar */}
         <input
           type='text'
           placeholder={t('createReservation.searchPlaceholder')}
@@ -57,7 +55,6 @@ const CreateReservation = () => {
         />
       </div>
 
-      {/* Branches Grid */}
       <div className='grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 max-w-7xl mx-auto'>
         {filteredBranches.length > 0 ? (
           filteredBranches.map(b => (
@@ -65,7 +62,7 @@ const CreateReservation = () => {
           ))
         ) : (
           <p className='text-center text-gray-400 col-span-full mt-10'>
-            {t('createReservation.noResults') || 'Heç bir nəticə tapılmadı'}
+            {t('createReservation.noResults')}
           </p>
         )}
       </div>

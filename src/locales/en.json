@@ -106,7 +106,8 @@
     "title": "Choose a Parking",
     "highlight": "Parking",
     "description": "Select the most suitable parking spot and reserve it",
-    "searchPlaceholder": "Search for a parking branch..."
+    "searchPlaceholder": "Search for a parking branch...",
+    "noResults": "No any branches!"
   },
 
   "selectPlace": {

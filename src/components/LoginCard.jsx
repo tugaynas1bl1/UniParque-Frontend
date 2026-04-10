@@ -19,11 +19,8 @@ const LoginCard = () => {
   const validate = () => {
     let newErrors = {}
 
-    if (!loginData.email.trim())
-      newErrors.email = "Email is required"
-
-    if (!loginData.password)
-      newErrors.password = "Password is required"
+    if (!loginData.email.trim()) newErrors.email = "Email is required"
+    if (!loginData.password) newErrors.password = "Password is required"
 
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
@@ -32,21 +29,16 @@ const LoginCard = () => {
   const handleLogin = async () => {
     if (!validate()) return
 
-    console.log(loginData.email)
-    console.log(loginData.password)
-
-
     try {
       const { data } = await api.post('auth/login', loginData)
 
       setAccessToken(data.data.accessToken)
       setRefreshToken(data.data.refreshToken)
 
-      if (data.data.isAdmin){
+      if (data.data.isAdmin) {
         navigate('/admin/dashboard')
-        document.body.style.overflow("auto")
-      } 
-      else {
+        document.body.style.overflow = "auto"
+      } else {
         navigate('/')
       }
     } catch {
@@ -55,52 +47,46 @@ const LoginCard = () => {
   }
 
   useEffect(() => {
-    setTimeout(() => { setTranslateLoginX(0) }, 1300)
+    setTimeout(() => setTranslateLoginX(0), 1300)
   }, [])
 
   return (
     <div
-      style={{
-        transform: `translateX(${translateLoginX}px)`,
-        transition: 'transform 1s ease-in-out'
-      }}
-      className="w-150 p-8 rounded-2xl"
+      className="lg:animate-[comeFromLeft_1s] animate-[comeFromBottom_1s] w-full max-w-md sm:max-w-lg md:max-w-xl p-4 sm:p-6 md:p-8 rounded-2xl"
     >
-      <h1 className="text-black text-3xl font-bold text-center mb-6">Login</h1>
+      <h1 className="text-black text-2xl sm:text-3xl font-bold text-center mb-6">
+        Login
+      </h1>
 
       <div className="flex flex-col gap-2 w-full">
 
-        {/* EMAIL */}
         <input
           type="email"
           placeholder="Email"
           value={loginData.email}
           onChange={(e) => handleInput('email', e.target.value)}
-          className={`px-4 py-3 h-15 rounded-xl border 
+          className={`px-4 py-3 rounded-xl border 
           ${errors.email ? 'border-red-500' : 'border-black/10'}
           bg-black/5 text-black outline-none focus:ring-2 focus:ring-[#FC563C]`}
         />
         {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
 
-        {/* PASSWORD */}
         <input
           type="password"
           placeholder="Password"
           value={loginData.password}
           onChange={(e) => handleInput('password', e.target.value)}
-          className={`px-4 py-3 h-15 rounded-xl border 
+          className={`px-4 py-3 rounded-xl border 
           ${errors.password ? 'border-red-500' : 'border-black/10'}
           bg-black/5 text-black outline-none focus:ring-2 focus:ring-[#FC563C]`}
         />
         {errors.password && <p className="text-red-500 text-sm">{errors.password}</p>}
 
-        {/* GENERAL ERROR */}
         {errors.general && (
           <p className="text-red-500 text-sm text-center mt-2">
             {errors.general}
           </p>
         )}
-
       </div>
 
       <p
@@ -112,9 +98,9 @@ const LoginCard = () => {
 
       <button
         onClick={handleLogin}
-        className="mt-6 w-full py-3 h-15 rounded-4xl text-white font-bold transition-all duration-300 shadow-lg
+        className="mt-6 w-full py-3 rounded-2xl text-white font-bold transition-all duration-300 shadow-lg
         bg-gradient-to-r from-[#7a1500] to-[#FC563C]
-        hover:rounded-lg hover:shadow-[0_0_20px_rgba(252,86,60,0.5)]"
+        hover:shadow-[0_0_20px_rgba(252,86,60,0.5)]"
       >
         Login
       </button>

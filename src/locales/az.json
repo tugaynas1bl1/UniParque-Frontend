@@ -106,7 +106,8 @@
     "title": "Park Seç",
     "highlight": "Seç",
     "description": "Sənə ən uyğun park yerini seç və rezerv et",
-    "searchPlaceholder": "Park yerini axtar..."
+    "searchPlaceholder": "Park yerini axtar...",
+    "noResults": "Heç bir filial tapılmadı!"
   },
 
   "selectPlace": { "loading": "Layout yüklənir…",

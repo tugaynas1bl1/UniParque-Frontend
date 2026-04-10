@@ -42,6 +42,17 @@ body{
   }
 }
 
+@keyframes comeFromBottom {
+  0% {
+    transform: translateY(300px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
 @keyframes comeFromLeft {
   0% {
     transform: translateX(-700px);
